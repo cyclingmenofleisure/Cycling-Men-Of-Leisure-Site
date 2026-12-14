@@ -80,6 +80,10 @@
   .tenets .card p { color: var(--cream-dim); }
   .listen { text-align: center; }
   .listen p { max-width: 600px; margin: 0 auto; color: var(--cream-dim); }
+  .fc-badge {
+    display: block; width: clamp(160px, 28vw, 240px); height: auto; margin: 0 auto 1.2rem;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45));
+  }
   .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 </style>
 </head>
@@ -116,6 +120,10 @@
 </header>
 
 <div class="hero">
+  <picture>
+    <source srcset="images/founders-circle-badge.webp" type="image/webp">
+    <img src="images/founders-circle-badge.png" alt="The Founders Circle member badge — Cycling Men and Women of Leisure" class="fc-badge" width="240" height="240">
+  </picture>
   <div class="kicker">Our Highest Honor</div>
   <h1>The Founders Circle</h1>
   <div class="fw">Founding Class · Est. 2026</div>
