@@ -33,6 +33,44 @@
     background: var(--panel); border: 1px solid var(--line); color: var(--cream-dim); font-size: 1.05rem;
   }
   .divider { border: none; border-top: 1px solid rgba(200,146,58,0.2); margin: 1.6rem 0 2rem; }
+
+  /* ---------- Countdown ---------- */
+  #countdown { padding-bottom: 0.5rem; }
+  .cd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 860px; margin: 0 auto; }
+  .cd-card { background: var(--panel); border: 1px solid var(--line); padding: 1.8rem 1.4rem 1.6rem; text-align: center; }
+  .cd-card.finale { border-color: var(--bourbon); }
+  .cd-label { font-family: 'Oswald', sans-serif; font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--bourbon); }
+  .cd-when { font-style: italic; color: var(--cream-dim); margin: 0.2rem 0 1.2rem; font-size: 1.05rem; }
+  .cd-clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+  .cd-unit { background: var(--ink); border: 1px solid rgba(200,146,58,0.2); padding: 0.7rem 0.2rem 0.5rem; }
+  .cd-num {
+    display: block; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.1;
+    font-size: clamp(1.7rem, 6vw, 2.5rem); color: var(--cream); font-variant-numeric: tabular-nums;
+  }
+  .cd-unit small {
+    display: block; font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--cream-dim); margin-top: 0.2rem;
+  }
+  .cd-done { display: none; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; color: var(--cream); padding: 0.8rem 0.4rem; }
+  .cd-card.is-done .cd-clock { display: none; }
+  .cd-card.is-done .cd-done { display: block; }
+  .cd-road { max-width: 860px; margin: 2.4rem auto 0; }
+  .cd-road-head { display: flex; justify-content: space-between; gap: 1rem; font-family: 'Oswald', sans-serif; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream-dim); margin-bottom: 0.6rem; }
+  .cd-road-head b { color: var(--bourbon); font-weight: 400; }
+  .cd-track { position: relative; height: 10px; background: var(--ink); border: 1px solid var(--line); }
+  .cd-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, var(--bourbon-deep), var(--bourbon)); transition: width 0.6s ease; }
+  .cd-rider {
+    position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%);
+    width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--ink); border: 1px solid var(--bourbon);
+    color: var(--bourbon); font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
+    transition: left 0.6s ease;
+  }
+  .cd-pct { text-align: center; margin-top: 1rem; color: var(--cream-dim); font-style: italic; }
+  @media (max-width: 420px) {
+    .cd-card { padding: 1.4rem 0.9rem 1.2rem; }
+    .cd-clock { gap: 0.35rem; }
+    .cd-unit small { letter-spacing: 0.1em; }
+  }
 </style>
 </head>
 <body>
@@ -77,6 +115,45 @@
   (pun fully intended).</p>
   <a class="btn" href="#guess">Make Your Picks</a>
 </div>
+
+<section id="countdown" aria-labelledby="cd-title">
+  <div class="section-head">
+    <div class="kicker" id="cd-kicker">The Clock Is Ticking</div>
+    <h2 id="cd-title">How Close Are We?</h2>
+  </div>
+
+  <div class="cd-grid">
+    <div class="cd-card" data-target="2026-12-31T00:00:00-05:00">
+      <div class="cd-label">Guesses Close</div>
+      <div class="cd-when">Wednesday, December 30 · Midnight Eastern</div>
+      <div class="cd-clock" aria-hidden="true">
+        <div class="cd-unit"><span class="cd-num" data-u="d">--</span><small>Days</small></div>
+        <div class="cd-unit"><span class="cd-num" data-u="h">--</span><small>Hours</small></div>
+        <div class="cd-unit"><span class="cd-num" data-u="m">--</span><small>Min</small></div>
+        <div class="cd-unit"><span class="cd-num" data-u="s">--</span><small>Sec</small></div>
+      </div>
+      <div class="cd-done">Pencils down. The guesses are locked in.</div>
+    </div>
+
+    <div class="cd-card finale" data-target="2027-01-01T00:00:00-05:00">
+      <div class="cd-label">Route Revealed</div>
+      <div class="cd-when">Friday, January 1 · Midnight Eastern</div>
+      <div class="cd-clock" aria-hidden="true">
+        <div class="cd-unit"><span class="cd-num" data-u="d">--</span><small>Days</small></div>
+        <div class="cd-unit"><span class="cd-num" data-u="h">--</span><small>Hours</small></div>
+        <div class="cd-unit"><span class="cd-num" data-u="m">--</span><small>Min</small></div>
+        <div class="cd-unit"><span class="cd-num" data-u="s">--</span><small>Sec</small></div>
+      </div>
+      <div class="cd-done">The 2027 route is out! <a href="podcast.html">Listen to the show</a> to hear how the guesses stacked up.</div>
+    </div>
+  </div>
+
+  <div class="cd-road">
+    <div class="cd-road-head"><span>Guessing Opens</span><b>The Road to the Reveal</b><span>Route Day</span></div>
+    <div class="cd-track"><div class="cd-fill"></div><div class="cd-rider" aria-hidden="true">&#10022;</div></div>
+    <p class="cd-pct" id="cd-pct" aria-live="polite">Two deadlines, one route, zero chill.</p>
+  </div>
+</section>
 
 <section id="guess">
   <div class="section-head">
@@ -157,6 +234,57 @@
   </div>
   <div class="copyright">© 2026 Cycling Men of Leisure — All Rights Reserved</div>
 </footer>
+
+<script>
+(function () {
+  // Contest window: guessing opened Nov 1, 2026 (used only for the progress bar).
+  var START = Date.parse('2026-11-01T00:00:00-04:00');
+  var REVEAL = Date.parse('2027-01-01T00:00:00-05:00');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.cd-card'));
+  var fill = document.querySelector('.cd-fill');
+  var rider = document.querySelector('.cd-rider');
+  var pct = document.getElementById('cd-pct');
+  var kicker = document.getElementById('cd-kicker');
+  var title = document.getElementById('cd-title');
+  var timer;
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function tick() {
+    var now = Date.now();
+    cards.forEach(function (card) {
+      var left = Date.parse(card.getAttribute('data-target')) - now;
+      if (left <= 0) { card.classList.add('is-done'); return; }
+      var secs = Math.floor(left / 1000);
+      var parts = { d: Math.floor(secs / 86400), h: Math.floor(secs % 86400 / 3600),
+                    m: Math.floor(secs % 3600 / 60), s: secs % 60 };
+      card.querySelectorAll('.cd-num').forEach(function (el) {
+        var u = el.getAttribute('data-u');
+        el.textContent = u === 'd' ? parts.d : pad(parts[u]);
+      });
+    });
+
+    var share = Math.min(1, Math.max(0, (now - START) / (REVEAL - START)));
+    var p = Math.floor(share * 100);
+    fill.style.width = (share * 100) + '%';
+    rider.style.left = (share * 100) + '%';
+
+    if (now >= REVEAL) {
+      kicker.textContent = "It's Official";
+      title.textContent = 'The Route Is Out';
+      pct.textContent = 'We made it. Thanks to everyone who played along.';
+      clearInterval(timer);
+    } else {
+      var days = Math.ceil((REVEAL - now) / 86400000);
+      pct.textContent = p + '% of the way to the reveal. ' +
+        (days <= 1 ? 'Final day. Hold on to your handlebars.' : days + ' sleeps to go.');
+    }
+  }
+
+  tick();
+  timer = setInterval(tick, 1000);
+})();
+</script>
 
 </body>
 </html>
